@@ -13,7 +13,7 @@ MongoDB
 http://localhost:3000/
 
 📂 Installation
-git clone https://github.com/your-username/backend-repo.git
+git clone (https://github.com/ompalsingh1/studio_backend)
 cd backend-repo
 npm install
 npm run dev
