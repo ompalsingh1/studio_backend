@@ -38,6 +38,31 @@ export const getUserPhotos = async (req, res) => {
     }
 };
 
+// get user selected photos
+
+// export const getSelectedPhotos = async (req, res) => {
+//     try {
+//         const userId = req.user.id;
+
+//         const selection = await Selection.findOne({ user: userId })
+//             .populate("selected"); // 🔥 THIS LINE FIXES YOUR ISSUE
+
+//         if (!selection) {
+//             return res.json({ selectedPhotos: [] });
+//         }
+
+//         console.log("Populated photos:", selection.selected); // debug
+
+//         res.json({
+//             selectedPhotos: selection.selected
+//         });
+
+//     } catch (error) {
+//         console.error(error);
+//         res.status(500).json({ message: "Server error" });
+//     }
+// };
+
 
 
 export const getUserStats = async (req, res) => {

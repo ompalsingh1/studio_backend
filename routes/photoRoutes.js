@@ -2,6 +2,7 @@ import express from "express";
 import {
     uploadPhotos,
     getUserPhotos,
+    // getSelectedPhotos,
     getUserStats,
     getUsers
 } from "../controllers/photoController.js";
@@ -30,10 +31,36 @@ router.post("/upload", protect, (req, res) => {
 });
 
 
+
+router.get("/selected-photos/:userId", protect, async (req, res) => {
+    try {
+        const selection = await Selection.findOne({
+            user: req.params.userId
+        }).populate("selected"); // 🔥 VERY IMPORTANT
+
+        if (!selection) {
+            return res.json({ selectedPhotos: [] });
+        }
+
+        res.json({
+            selectedPhotos: selection.selected
+        });
+
+    } catch (err) {
+        console.error("SELECTED PHOTOS ERROR:", err);
+        res.status(500).json({
+            message: err.message,
+            selectedPhotos: []
+        });
+    }
+});
+
+
 // ==============================
 // 🖼️ GET LOGGED-IN USER PHOTOS
 // ==============================
 router.get("/photos", protect, getUserPhotos);
+// router.get("/selected-photos", protect, getSelectedPhotos);
 
 
 // ==============================
@@ -80,11 +107,13 @@ router.post("/select-photos", protect, async (req, res) => {
 // 📊 GET USER STATS (ADMIN ONLY)
 // ==============================
 router.get("/user/:id", protect, (req, res, next) => {
-    if (!req.user.isAdmin) {
+    if (!req.user.isAdmin && req.user._id.toString() !== req.params.id) {
         return res.status(403).json({ message: "Admin only" });
     }
     next();
 }, getUserStats);
+
+
 
 
 // ==============================
